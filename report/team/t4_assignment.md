@@ -52,15 +52,30 @@ AN (03) → DUY_ANH (05) → PHONG (01) → VIET_ANH (02+04) → AN (03)
 
 ## PHONG — sequence_01 (7)
 
-| # | Episode | Loại | Ghi chú |
-| --- | --- | --- | --- |
-| 1 | 01-id-L1106-55 | id | cùng track L1106 với #3 — xử lý nhất quán |
-| 2 | 01-id-P20007-26 | id | |
-| 3 | 01-id-L1106-26 | id | cùng track L1106 với #1 |
-| 4 | 01-cls-L1355-40 | cls | episode cls duy nhất trong mẫu |
-| 5 | 01-yaw-L1401-55 | yaw | |
-| 6 | 01-size-L1101-0 | size | |
-| 7 | 01-miss-L1414-50 | miss | |
+> Lưu ý: `01-id-L1106-55` (**SNS**) và `01-id-L1106-26` (**MDL**) nằm trên cùng track `L1106` nhưng có nguyên nhân gốc **khác nhau**; tệp `ket-qua/triage_phong_seq01.json` đã xuất theo định dạng mảng (`root_cause`) để P2 (Duy Anh) nhập thẳng vào `error_triage.html`, còn `ket-qua/triage_an_seq03.json` đang ở dạng dict (`cause`) nên cần chuyển đổi trước khi nhập.
+
+| # | Episode | Loại | Mã | Bằng chứng |
+| --- | --- | --- | --- | --- |
+| 1 | 01-id-L1106-55 | id | **SNS** | trung vị 1448 điểm ở f55 (d=6.81 m), nhưng ngay trước đó suốt 15 frame f40–54 toàn bộ cung góc LiDAR phía sau xe (60°–120°) mất điểm hoàn toàn (tổng điểm cung rơi từ 290–366 xuống 0–7, 3–6 hộp nhãn cùng cung cùng về 0 điểm gồm L1106); cả v1 (P20007→P20312) và v2 (P20122→P20311) đều mất dấu rồi cấp ID mới ở f55 → SNS do mất điểm cảm biến theo cung góc, không phải lỗi riêng v2 |
+| 2 | 01-id-P20007-26 | id | **MDL** | 62 điểm LiDAR ở f26 (d=41.02 m, score=0.961, IoU=0.937, seq01 không có khoảng đứt); P20007 đang khớp L1106 ở f0–25 (71–106 điểm) bỗng nhảy ~6 m sang xe làn cạnh L1228 ở f26–28, đồng thời P20122 nhảy ngược L1228→L1106; v1 không hoán đổi (giữ P20007 trên L1106 và P20121 trên L1228) → MDL do lỗi gán track của tracker v2 |
+| 3 | 01-id-L1106-26 | id | **MDL** | 89 điểm LiDAR ở f26 (d=35.77 m, IoU=0.81, lab_size_jump=0.82 m², lab_yaw_jump=3.3°, không khoảng đứt); cùng sự kiện hoán đổi ID với 01-id-P20007-26: v2 đổi P20007→P20122 trên L1106 trong khi v1 giữ nguyên P20007 suốt f0–30 → MDL do tracker v2 |
+| 4 | 01-cls-L1355-40 | cls | **MDL** | trung vị 25 điểm LiDAR (min 13) trên 19/20 frame f40–59 (d=36.91 m, speed=0.03 m/s, IoU=0.798); kích thước nhãn ổn định 4.53×1.76×1.61 m đúng chuẩn xe con class 1 (trung vị toàn tập class 1 là 4.42×1.80×1.55 m vs class 2 là 5.99×2.36×2.43 m); v1 dự đoán đúng class 1 cả 19/19 frame, riêng v2 gán nhầm class 2 (score=0.634) → MDL do bộ phân lớp v2 |
+| 5 | 01-yaw-L1401-55 | yaw | **MDL** | trung vị 19 điểm LiDAR trên 3 frame lỗi f55, 56, 58 (d=40.87 m, speed=1.95 m/s, IoU=0.705, class 4); hướng nhãn ổn định quanh 4.48–4.76 rad (~−1.55 rad) suốt f48–59 và v1 dự đoán đúng −1.55/−1.49/−1.85 rad (0 lỗi yaw), riêng v2 lật hướng ~180° sang +1.60/+1.65/+1.29 rad rồi bật lại −1.81 rad ở f59 → MDL do v2 ước lượng sai hướng |
+| 6 | 01-size-L1101-0 | size | **MDL** | trung vị 344 điểm LiDAR (215–633 điểm) trên 6 frame f0–5 (d=35.98 m, class 3, IoU=0.576); nhãn l×w×h=12.69×3.21×3.10 m khớp độ trải điểm LiDAR BEV thực đo trong hộp (11.90–12.50 m dài × 2.66–3.82 m rộng ở f0–4) và v1 dự đoán đúng l=11.96–13.28 m, riêng v2 thu ngắn hệ thống còn 7.42–8.24 m (trung bình 7.82 m, lệch 1.62×) → MDL do v2 ước lượng sai kích thước xe dài |
+| 7 | 01-miss-L1414-50 | miss | **LBL** | 0 điểm LiDAR suốt cả 5 frame f50–54 (d=21.34 m, lwh=4.31×1.87×1.57 m đông cứng tuyệt đối std=0.0, speed=0.0004 m/s, lab_size_jump=0.0, lab_yaw_jump=0.0); không phải mất điểm cảm biến vì cùng cung góc 150°–210° vẫn có 567–619 điểm LiDAR và các xe lân cận L1347/L1369/L1389/L1393 có 22–492 điểm, còn bán kính 3 m quanh L1414 có 0 điểm suốt f48–56; cả v1 và v2 đều miss 5/5 frame → LBL do hộp nhãn ảo không có vật thể thực |
+
+## Phản biện chéo của Phong (sequence_03 của An — 6 episode)
+
+> Đạt tối thiểu ≥ 5 episode phản biện chéo; Phong sẽ phản biện tiếp phần của Việt Anh (`sequence_02 + sequence_04`) ngay khi Việt Anh nộp bài.
+
+| # | Episode | An gán | Phong phản biện | Kết luận & bằng chứng số |
+| --- | --- | --- | --- | --- |
+| 1 | 03-miss-L1297-23 | SNS | **Đề xuất sửa → PRC** | Toàn đoạn `f22–30` ngay sau khoảng đứt `f21` của `sequence_03` bị lệch +1 frame giữa nhãn và dữ liệu (`match(f)` chỉ 0–2 hộp/frame trong khi `match(f+1)` đạt 5–31 hộp/frame, 100% nhãn khớp `f+1`); ở `f28–30`, `L1297` cách 9,4–21,8 m có 1612/4717/240 điểm LiDAR nhưng lệch ~13,9 m so với xe buýt thực (đúng 1 frame ở tốc độ ~14 m/s) và khớp ngay với `d=0,1 m` khi hết lệch ở `f31`. |
+| 2 | 03-fp-P20131-27 | SNS | **Đề xuất sửa → PRC** | `P20131` ở `f27–29` có 128/118/110 điểm LiDAR (không thưa), nguyên nhân IoU với `L1262` tụt xuống 0,26/0,20/0,29 (< 0,3) là do cùng lỗi lệch +1 frame ở `f22–30` (tâm lệch 1,6–1,7 m) rồi bật lại IoU 0,84–0,89 (`d=0,2 m`) ngay từ `f31`. |
+| 3 | 03-id-L1111-5 | PRC | **Đồng ý (PRC)** | v1 và v2 đổi ID giống hệt (`P20009→P20034`) đúng tại khoảng đứt `f5`. |
+| 4 | 03-id-L1261-49 | SNS | **Đồng ý (SNS)** | Cung góc −102° ±35° ở `f49` có 13/13 hộp nhãn đều 0 điểm LiDAR; v1 và v2 cùng miss `f44–48`, `f50` và đổi ID ở `f49`. |
+| 5 | 03-size-L1363-50 | MDL | **Đồng ý (MDL)** | Nhãn ổn định 11,7–12,7 m (~12,4 m), v1 đo đúng 12,0–12,7 m, riêng v2 đo ngắn 7,65 m suốt 9 frame. |
+| 6 | 03-miss-L1166-18 | MDL | **Đồng ý (MDL)** | 37–111 điểm LiDAR ở `f18–20` (class 5), v1 khớp 3/3 frame còn riêng v2 bỏ sót. |
 
 ## VIET_ANH — sequence_02 + sequence_04 (9)
 

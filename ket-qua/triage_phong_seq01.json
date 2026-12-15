@@ -1,0 +1,37 @@
+[
+  {
+    "ep": "01-id-L1106-55",
+    "root_cause": "SNS",
+    "evidence": "trung vị 1448 điểm ở f55 (d=6.81 m), nhưng ngay trước đó suốt 15 frame f40–54 toàn bộ cung góc LiDAR phía sau xe (60°–120°) mất điểm hoàn toàn (tổng điểm cung rơi từ 290–366 xuống 0–7, 3–6 hộp nhãn cùng cung cùng về 0 điểm gồm L1106); cả v1 (P20007→P20312) và v2 (P20122→P20311) đều mất dấu rồi cấp ID mới ở f55 → SNS do mất điểm cảm biến theo cung góc, không phải lỗi riêng v2"
+  },
+  {
+    "ep": "01-id-P20007-26",
+    "root_cause": "MDL",
+    "evidence": "62 điểm LiDAR ở f26 (d=41.02 m, score=0.961, IoU=0.937, seq01 không có khoảng đứt); P20007 đang khớp L1106 ở f0–25 (71–106 điểm) bỗng nhảy ~6 m sang xe làn cạnh L1228 ở f26–28, đồng thời P20122 nhảy ngược L1228→L1106; v1 không hoán đổi (giữ P20007 trên L1106 và P20121 trên L1228) → MDL do lỗi gán track của tracker v2"
+  },
+  {
+    "ep": "01-id-L1106-26",
+    "root_cause": "MDL",
+    "evidence": "89 điểm LiDAR ở f26 (d=35.77 m, IoU=0.81, lab_size_jump=0.82 m², lab_yaw_jump=3.3°, không khoảng đứt); cùng sự kiện hoán đổi ID với 01-id-P20007-26: v2 đổi P20007→P20122 trên L1106 trong khi v1 giữ nguyên P20007 suốt f0–30 → MDL do tracker v2"
+  },
+  {
+    "ep": "01-cls-L1355-40",
+    "root_cause": "MDL",
+    "evidence": "trung vị 25 điểm LiDAR (min 13) trên 19/20 frame f40–59 (d=36.91 m, speed=0.03 m/s, IoU=0.798); kích thước nhãn ổn định 4.53×1.76×1.61 m đúng chuẩn xe con class 1 (trung vị toàn tập class 1 là 4.42×1.80×1.55 m vs class 2 là 5.99×2.36×2.43 m); v1 dự đoán đúng class 1 cả 19/19 frame, riêng v2 gán nhầm class 2 (score=0.634) → MDL do bộ phân lớp v2"
+  },
+  {
+    "ep": "01-yaw-L1401-55",
+    "root_cause": "MDL",
+    "evidence": "trung vị 19 điểm LiDAR trên 3 frame lỗi f55, 56, 58 (d=40.87 m, speed=1.95 m/s, IoU=0.705, class 4); hướng nhãn ổn định quanh 4.48–4.76 rad (~−1.55 rad) suốt f48–59 và v1 dự đoán đúng −1.55/−1.49/−1.85 rad (0 lỗi yaw), riêng v2 lật hướng ~180° sang +1.60/+1.65/+1.29 rad rồi bật lại −1.81 rad ở f59 → MDL do v2 ước lượng sai hướng"
+  },
+  {
+    "ep": "01-size-L1101-0",
+    "root_cause": "MDL",
+    "evidence": "trung vị 344 điểm LiDAR (215–633 điểm) trên 6 frame f0–5 (d=35.98 m, class 3, IoU=0.576); nhãn l×w×h=12.69×3.21×3.10 m khớp độ trải điểm LiDAR BEV thực đo trong hộp (11.90–12.50 m dài × 2.66–3.82 m rộng ở f0–4) và v1 dự đoán đúng l=11.96–13.28 m, riêng v2 thu ngắn hệ thống còn 7.42–8.24 m (trung bình 7.82 m, lệch 1.62×) → MDL do v2 ước lượng sai kích thước xe dài"
+  },
+  {
+    "ep": "01-miss-L1414-50",
+    "root_cause": "LBL",
+    "evidence": "0 điểm LiDAR suốt cả 5 frame f50–54 (d=21.34 m, lwh=4.31×1.87×1.57 m đông cứng tuyệt đối std=0.0, speed=0.0004 m/s, lab_size_jump=0.0, lab_yaw_jump=0.0); không phải mất điểm cảm biến vì cùng cung góc 150°–210° vẫn có 567–619 điểm LiDAR và các xe lân cận L1347/L1369/L1389/L1393 có 22–492 điểm, còn bán kính 3 m quanh L1414 có 0 điểm suốt f48–56; cả v1 và v2 đều miss 5/5 frame → LBL do hộp nhãn ảo không có vật thể thực"
+  }
+]
