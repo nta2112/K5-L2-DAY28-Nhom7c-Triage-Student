@@ -68,6 +68,18 @@ AN → DUY_ANH → PHONG → VIET_ANH → AN (số thứ tự 1–5 của ngư�
 | 9 | 03-miss-L1259-48 | miss | |
 | 10 | 03-miss-L1250-21 | miss | |
 
+## Phân bổ theo sequence trong student_pack (tổng 40)
+
+| Sequence | Mẫu | AN | DUY_ANH | PHONG | VIET_ANH |
+| --- | --- | --- | --- | --- | --- |
+| sequence_01 | 7 | 1 | 1 | 2 | 3 |
+| sequence_02 | 4 | 2 | 1 | 1 | 0 |
+| sequence_03 | 14 | 3 | 3 | 3 | 5 |
+| sequence_04 | 5 | 1 | 1 | 2 | 1 |
+| sequence_05 | 10 | 3 | 4 | 2 | 1 |
+
+Không chia theo sequence (mỗi người làm rải trên 4–5 sequence) mà chia vòng tròn theo thứ tự mẫu — mọi người đều chạm được miss lẫn lỗi cấu trúc để phản biện chéo công bằng. 10 episode `05-*` (class 5) rơi vào cả 4 người: 3 AN, 4 DUY_ANH, 2 PHONG, 1 VIET_ANH.
+
 ## Phân bổ loại lỗi trong mẫu
 
 cls 1 · fp 3 · id 14 · miss 13 · size 5 · yaw 4 — mọi người có đủ cả miss lẫn lỗi cấu trúc (id/yaw/size/cls) để phản biện chéo.
