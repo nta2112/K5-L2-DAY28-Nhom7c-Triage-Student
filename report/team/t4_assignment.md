@@ -35,20 +35,36 @@ AN (03) → DUY_ANH (05) → PHONG (01) → VIET_ANH (02+04) → AN (03)
 | 13 | 03-miss-L1194-18 | miss | **MDL** | 59/17/92 điểm ở 3 frame, d=17–22 m, nhãn ổn định; v1 bắt được cả 3 frame (miss 0/3), riêng v2 bỏ sót → MDL |
 | 14 | 03-miss-L1250-21 | miss | **PRC** | sau khoảng đứt f21, cả cụm track (L1248, L1250, L1253, L1258, L1287…) cùng "teleport" +21 m/frame (14,5→35,3→46,0→56,8 m — phi vật lý) và 0 điểm; lệch frame giữa nhãn và dữ liệu quanh gap; v1 cũng miss 3/4 → PRC, không phải SNS từng hộp riêng lẻ |
 
-## DUY_ANH — sequence_05 (10, toàn bộ class 5)
+## DUY_ANH — sequence_05 (10)
 
-| # | Episode | Loại | Ghi chú |
-| --- | --- | --- | --- |
-| 1 | 05-yaw-L1227-11 | yaw | |
-| 2 | 05-size-L1350-24 | size | |
-| 3 | 05-id-P20081-16 | id | |
-| 4 | 05-yaw-L1184-6 | yaw | |
-| 5 | 05-size-L1325-22 | size | |
-| 6 | 05-id-P20327-33 | id | |
-| 7 | 05-id-L1370-27 | id | |
-| 8 | 05-id-L1471-39 | id | |
-| 9 | 05-miss-L1516-45 | miss | class 5 — đối chiếu "suy giảm tập trung ở class 5" trong slices.md |
-| 10 | 05-miss-L1500-41 | miss | class 5 |
+> Lưu ý: Kiểm tra thực tế cho thấy 10 episode mẫu của `sequence_05` không phải toàn bộ class 5 mà gồm class 1 (4), class 2 (2), class 3 (2) và class 4 (2). Tệp riêng đã xuất theo định dạng mảng tại `ket-qua/triage_duyanh_seq05.json` và bản hợp nhất P2 hiện có **31/40** episode (An `seq03` + Phong `seq01` + Duy Anh `seq05`, đã chốt đồng thuận phản biện chéo chuyển `03-miss-L1297-23` và `03-fp-P20131-27` sang `PRC` sau khi P2 kiểm chứng `match(f)=0–2` vs `match(f+1)=5–30`, 100% nhãn `f24–30` khớp `f+1`) tại `ket-qua/triage.json` (chờ Việt Anh nộp 9 episode `sequence_02 + sequence_04` để chốt 40/40).
+
+| # | Episode | Loại | Mã | Bằng chứng |
+| --- | --- | --- | --- | --- |
+| 1 | 05-yaw-L1227-11 | yaw | **MDL** | trung vị 104 điểm LiDAR trong hộp (98–193 điểm) trên 5 frame `f11–15` (d=14,7–24,4 m, IoU=0,75–0,89, score=0,961, class 4, không gần khoảng đứt, tốc độ 4,25 m/s); hướng nhãn `yaw=4,60–4,75 rad` khớp hướng vận tốc thực `vyaw` lệch chỉ 0,8°–6,6° (`lab_yaw_jump=173,0°` chỉ xảy ra ở `f17` ngoài episode) và v1 dự đoán đúng hướng cả 5/5 frame (lệch −1,2° đến +0,4°), riêng v2 lật hướng ~180° (178,8°–179,9°) suốt `f11–15` rồi bật lại đúng ở `f16` → MDL |
+| 2 | 05-size-L1350-24 | size | **MDL** | trung vị 97 điểm LiDAR (83 và 111 điểm) trên 2 frame `f24–25` (d=65,2–69,5 m, class 3, score=0,88–0,97, IoU=0,60); dù gần khoảng đứt `f26` và nhãn dài 8,72→12,00 m (TB 10,36×2,99×3,66 m), v1 vẫn khớp chuẩn 2/2 frame (`l=8,71/11,94 m`, IoU=0,97/0,95, 0 lỗi size), riêng v2 co ngắn chiều dài có hệ thống đúng 1,62× ở cả 2 frame (`l=5,40/7,40 m`, TB 6,40 m) → MDL |
+| 3 | 05-id-P20081-16 | id | **MDL** | 122 điểm LiDAR ở `f16` (`L1142` 129 điểm, `L1186` 100 điểm, d=32,58 m, score=0,99, IoU=0,788, class 1, không gần khoảng đứt); tracker v2 hoán đổi ID song phương giữa 2 xe con chạy song song tại `f16`: `P20081` rời `L1186` (`f07–15`) nhảy ngang ~4,2 m sang `L1142` (`f16–19`), đồng thời `P20038` rời `L1142` (`f03–15`) nhảy ngược sang `L1186` (`f16–19`); v1 không hoán đổi (giữ `P20081` trên `L1186` và `P20038` trên `L1142` suốt `f07–19`) → MDL |
+| 4 | 05-yaw-L1184-6 | yaw | **MDL** | trung vị 11,5 điểm LiDAR (7, 10, 13, 22 điểm) trên 4 frame `f6–9` (d=51,0–75,5 m, IoU=0,64–0,86, score=0,577, class 4, không gần khoảng đứt, vật tĩnh tốc độ 0,07 m/s); nhãn ổn định suốt 8 frame `f06–13` (`yaw=1,41–1,63 rad`, `lab_yaw_jump=10,0°`, `lab_size_jump=0,32 m²`) và v1 dự đoán đúng hướng cả 4/4 frame `f06–09` (lệch −0,3° đến +1,7°), riêng v2 lật hướng ~180° (178,3°–179,9°) rồi quay lại đúng hướng ở `f11–13` → MDL |
+| 5 | 05-size-L1325-22 | size | **MDL** | trung vị 181 điểm LiDAR (95, 164, 198, 219 điểm) trên 4 frame `f22–25` (d=45,0–69,5 m, class 3, score=0,88–0,99, IoU=0,56–0,62); nhãn xe lớn class 3 (`l=9,84–11,48 m`, TB 10,47×2,87×3,49 m) được v1 dự đoán khớp cả 4/4 frame (`l=10,18–11,43 m`, IoU=0,86–0,96, 0 lỗi size), còn riêng v2 thu ngắn hệ thống còn 6,31–7,09 m (TB 6,60 m, ngắn hơn 1,59×); dù gần gap `f20`/`f26`, v1 không lỗi nên không phải PRC → MDL |
+| 6 | 05-id-P20327-33 | id | **LBL** | trung vị 38 điểm LiDAR (`L1447` và `L1459` đều 62 điểm ở `f33`, d=56,5–62,7 m, IoU=0,71–0,83); tại `f33` tồn tại **2 hộp nhãn trùng lặp chồng khít** trên cùng 1 xe tại `(−4,82; −62,61)`: `L1447` (`cls=2`, 4,60×2,27×2,28 m) và `L1459` (`cls=1`, 4,59×2,27×2,30 m, chỉ tồn tại đúng 1 frame `f33`) với BEV IoU=0,9953; cả v1 (`P20329`) và v2 (`P20327`) đều chuyển khớp giống hệt nhau `L1447 (f31) → L1459 (f33) → L1447 (f34–35)`, đồng thời `L1447` tự đổi `cls 2→1` ở `f35` → LBL |
+| 7 | 05-id-L1370-27 | id | **MDL** | 573 điểm LiDAR ở `f27` (314 điểm ở `f26`, 77 điểm ở `f28`, d=28,91 m, class 2, score=0,99, IoU=0,893); dù `near_gap=true` do gap `f26`, bước `f26→f27` có `dt=1000 ms` bình thường và v1 giữ nguyên ID ổn định suốt 3 frame (`P20283` trên `L1370`, `P20266` trên `L1368`, 0 IDSW); riêng tracker v2 hoán đổi ID song phương giữa 2 xe tải gần nhau (~3,5 m) tại `f27`: `P20280` rời `L1370→L1368` và `P20265` nhảy `L1368→L1370` → MDL |
+| 8 | 05-id-L1471-39 | id | **LBL** | trung vị 446 điểm LiDAR ở `f39–40` (387 và 505 điểm, d=23,1–25,4 m, IoU=0,71–0,94, không gần khoảng đứt); track nhãn `L1471` bị **ghép nhầm 2 xe khác nhau và trùng lặp hộp nhãn**: ở `f36–38` `L1471` là xe con thấp (`x≈−5,4 m`, `h=1,39–1,42 m`, sang `f39–40` bị đổi thành `L1489`), đến `f39` `L1471` nhảy làn `+2,63 m` và lùi `y −8,42 m` (`step=18,47 m`, chiều cao nhảy `+0,91 m` lên 2,33 m) sang xe van `L1472` ở làn cạnh, đồng thời chồng khít với hộp nhãn trùng lặp `L1490` ở `f39–40` (tâm cách 0,092 m và 0,030 m, BEV IoU=0,9429 và 0,9696); cả v1 (`P20360→P20371→P20360`) và v2 (`P20358→P20369→P20358`) đổi ID y hệt nhau → LBL |
+| 9 | 05-miss-L1516-45 | miss | **SNS** | 0 điểm LiDAR suốt 3/3 frame `f45–47` (d=28,4–51,4 m, class 1, không gần khoảng đứt, xe đỗ tốc độ 0,06–0,22 m/s); trước đó ở `f41–44` xe có 46→83→150→183 điểm LiDAR và cả v1 lẫn v2 đều bắt tốt (IoU=0,59–0,88), nhưng khi xe đi vào cung góc sau-trái 90°–180° (`az=166°→138°→123°`) toàn bộ cung góc này mất điểm LiDAR (cung 90°–150° có 0 điểm BEV, 15/15 hộp nhãn trong cung 90°–180° ở `f45–46` và 7/8 hộp ở `f47` cùng về 0 điểm); cả v1 và v2 đều miss 3/3 frame → SNS |
+| 10 | 05-miss-L1500-41 | miss | **MDL** | trung vị 104 điểm LiDAR trên 3 frame lỗi `f41`, `f42`, `f44` (125 điểm ở `f41` d=45,9 m, 141 điểm ở `f42` d=41,0 m, 0 điểm ở `f44` d=51,9 m; class 1, tốc độ 8,18 m/s, cách gap `f36` 5 frame); nhãn ổn định (4,11–4,70×1,75–1,94 m, yaw khớp hướng vận tốc trong 1,2°–2,8°, không bị vật lớn che khuất); cả v1 và v2 bắt tốt ở `f40` (chỉ 59 điểm, IoU=0,80) và bật lại ở `f43` (83 điểm, IoU=0,71) nhưng bỏ sót nhấp nháy ở 2/3 frame cốt lõi `f41–42` dù có tới 125–141 điểm LiDAR (riêng frame cuối `f44` về 0 điểm khi vào cung góc mù `az=171,6°` mang yếu tố phụ SNS) → MDL |
+
+## Phản biện chéo của Duy Anh (sequence_01 của Phong — 7/7 episode)
+
+> Vượt mức tối thiểu ≥ 5 episode phản biện chéo (theo vòng `DUY_ANH → PHONG`); đồng thời P2 đã kiểm chứng độc lập đề xuất phản biện của Phong trên `sequence_03` (`f22–30` lệch +1 frame: `match(f)=0–2` vs `match(f+1)=5–30`, 100% nhãn `f24–30` khớp `f+1`) và chốt cập nhật 2 mục đó sang `PRC` trong `ket-qua/triage.json`.
+
+| # | Episode | Phong gán | Duy Anh phản biện | Kết luận & bằng chứng kiểm chứng |
+| --- | --- | --- | --- | --- |
+| 1 | 01-id-L1106-55 | SNS | **Đồng ý (SNS)** | Kiểm chứng `L1106` rơi từ 74 điểm (`f39`) về 0 điểm suốt 15 frame liên tiếp `f40–54` trong khi tổng điểm BEV cung ±30° quanh xe rơi từ 292–477 xuống còn 3–26 điểm rồi bật lại 432 điểm ở `f55` (1448 điểm trong hộp, d=6,8 m); cả v1 (`P20007→P20312`) và v2 (`P20122→P20311`) đều miss `f40–54` và cấp ID mới ở `f55`. |
+| 2 | 01-id-P20007-26 | MDL | **Đồng ý (MDL)** | `sequence_01` có 0 khoảng đứt (`dt=999–1002 ms`); `P20007` bám `L1106` suốt 26 frame `f00–25` rồi nhảy ngang ~6,2 m sang `L1228` ở `f26–28` (62 điểm, IoU=0,94), đồng thời `P20122` nhảy ngược `L1228→L1106`; v1 giữ nguyên `P20007` trên `L1106` và `P20121` trên `L1228` (0 IDSW). |
+| 3 | 01-id-L1106-26 | MDL | **Đồng ý (MDL)** | Tại `f26`, `L1106` có 89 điểm LiDAR (d=35,8 m, IoU=0,81, `lab_size_jump=0,82`, `lab_yaw_jump=3,3°`); cùng sự kiện hoán đổi ID của tracker v2 (`P20007→P20122`) với `01-id-P20007-26`, trong khi v1 giữ nguyên `P20007` đến hết `f39`. |
+| 4 | 01-cls-L1355-40 | MDL | **Đồng ý (MDL)** | Xe con đỗ tĩnh (`speed=0,03 m/s`, `lwh=4,53×1,76×1,61 m`, 13–26 điểm LiDAR, trung vị 25); v1 phân lớp đúng class 1 cả 19/19 frame khớp `f40–59`, riêng v2 dự đoán sai class 2 suốt 19/19 frame. |
+| 5 | 01-yaw-L1401-55 | MDL | **Đồng ý (MDL)** | Class 4 có 16–27 điểm LiDAR ở 3 frame lỗi `f55`, `f56`, `f58` (d=39,7–41,8 m), nhãn ổn định `yaw=4,48–4,74 rad` (~−1,55 rad); v1 dự đoán đúng (`dyaw=−2,7°..+4,1°`), riêng v2 lật ~180° (`dyaw=175,9°–177,3°`) rồi bật lại `−1,81 rad` ở `f59`. |
+| 6 | 01-size-L1101-0 | MDL | **Đồng ý (MDL)** | Xe lớn class 3 có 215–633 điểm LiDAR (trung vị 344) ở `f0–5`; độ trải điểm BEV thực đo đạt 10,71–12,40 m dài ở `f0–4` khớp nhãn 12,30–13,20 m và khớp v1 (11,96–13,28 m, IoU=0,81–0,95), riêng v2 thu ngắn hệ thống còn 7,42–8,23 m (1,62× ngắn hơn, IoU=0,56–0,61). |
+| 7 | 01-miss-L1414-50 | LBL | **Đồng ý (LBL)** | 0 điểm LiDAR suốt 5/5 frame `f50–54`, tọa độ `(−21,34; −0,11)` và kích thước `4,31×1,87×1,57 m` đông cứng hoàn toàn (`step ≤ 0,001 m`, `lab_size_jump=0,0`, `lab_yaw_jump=0,0`), trong khi cùng cung góc ±30° vẫn có 569–621 điểm BEV → hộp nhãn ảo không có vật thể thực. |
 
 ## PHONG — sequence_01 (7)
 

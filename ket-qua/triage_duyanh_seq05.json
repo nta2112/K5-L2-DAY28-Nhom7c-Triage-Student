@@ -1,0 +1,52 @@
+[
+  {
+    "ep": "05-yaw-L1227-11",
+    "root_cause": "MDL",
+    "evidence": "trung vị 104 điểm LiDAR trong hộp (98–193 điểm) trên 5 frame f11–15 (d=14.7–24.4 m, IoU=0.75–0.89, score=0.961, class 4, không gần khoảng đứt, tốc độ 4.25 m/s); hướng nhãn yaw=4.60–4.75 rad khớp hướng vận tốc thực vyaw trong sai số 0.8°–6.6° (lưu ý lab_yaw_jump=173.0° chỉ xảy ra ở f17 ngoài episode) và v1 dự đoán đúng hướng cả 5/5 frame (lệch -1.2° đến +0.4°), riêng v2 lật hướng ~180° (178.8°–179.9°) suốt f11–15 rồi quay lại đúng hướng ở f16 → MDL do v2 ước lượng lật hướng class 4"
+  },
+  {
+    "ep": "05-size-L1350-24",
+    "root_cause": "MDL",
+    "evidence": "trung vị 97 điểm LiDAR trong hộp (83 và 111 điểm) trên 2 frame f24–25 (d=65.2–69.5 m, class 3, score=0.88–0.97, IoU=0.60); dù gần khoảng đứt f26 và nhãn dài 8.72→12.00 m (TB 10.36×2.99×3.66 m), v1 vẫn dự đoán khớp chuẩn cả 2/2 frame (l=8.71/11.94 m, IoU=0.97/0.95, 0 lỗi size), trong khi riêng v2 co ngắn chiều dài có hệ thống đúng 1.62× ở cả 2 frame (l=5.40/7.40 m, TB 6.40 m, tỷ lệ 0.62× tương tự các xe class 3 khác) → MDL do v2 ước lượng sai kích thước xe dài class 3"
+  },
+  {
+    "ep": "05-id-P20081-16",
+    "root_cause": "MDL",
+    "evidence": "122 điểm LiDAR trong hộp dự đoán ở f16 (L1142 có 129 điểm, L1186 có 100 điểm, d=32.58 m, score=0.99, IoU=0.788, class 1, không gần khoảng đứt); tracker v2 hoán đổi ID song phương giữa 2 xe con chạy song song tại f16: P20081 đang khớp L1186 suốt 9 frame f07–15 bỗng nhảy ngang ~4.2 m sang L1142 (f16–19), đồng thời P20038 rời L1142 (f03–15) nhảy ngược sang L1186 (f16–19); v1 không hoán đổi (giữ nguyên P20081 trên L1186 và P20038 trên L1142 suốt f07–19) → MDL do lỗi gán track của tracker v2"
+  },
+  {
+    "ep": "05-yaw-L1184-6",
+    "root_cause": "MDL",
+    "evidence": "trung vị 11.5 điểm LiDAR (7, 10, 13, 22 điểm) trên 4 frame f6–9 (d=51.0–75.5 m, IoU=0.64–0.86, score=0.577, class 4, không gần khoảng đứt, vật tĩnh tốc độ 0.07 m/s); nhãn ổn định suốt 8 frame f06–13 (yaw=1.41–1.63 rad, lab_yaw_jump=10.0°, lab_size_jump=0.32 m²) và v1 dự đoán đúng hướng cả 4/4 frame f06–09 (lệch -0.3° đến +1.7°), riêng v2 lật hướng ~180° (178.3°–179.9°) suốt f06–09 rồi bật lại đúng hướng ở f11–13 → MDL do v2 lật hướng class 4"
+  },
+  {
+    "ep": "05-size-L1325-22",
+    "root_cause": "MDL",
+    "evidence": "trung vị 181 điểm LiDAR (95, 164, 198, 219 điểm) trên 4 frame f22–25 (d=45.0–69.5 m, class 3, score=0.88–0.99, IoU=0.56–0.62); nhãn xe lớn class 3 dài 9.84–11.48 m (TB 10.47×2.87×3.49 m) được v1 dự đoán khớp cả 4/4 frame (l=10.18–11.43 m, IoU=0.86–0.96, 0 lỗi size), còn riêng v2 thu ngắn hệ thống còn 6.31–7.09 m (TB 6.60 m, ngắn hơn 1.59×); dù nằm trong vùng gần gap f20/f26, v1 không lỗi nên không phải PRC → MDL do v2 ước lượng sai kích thước class 3"
+  },
+  {
+    "ep": "05-id-P20327-33",
+    "root_cause": "LBL",
+    "evidence": "trung vị 38 điểm LiDAR (L1447 và L1459 đều có 62 điểm ở f33, d=56.5–62.7 m, IoU=0.71–0.83); tại f33 tồn tại 2 hộp nhãn trùng lặp chồng khít trên đúng cùng 1 xe tại (-4.82, -62.61): L1447 (cls=2, 4.60×2.27×2.28 m) và L1459 (cls=1, 4.59×2.27×2.30 m, chỉ tồn tại đúng 1 frame f33) với BEV IoU=0.9953; cả v1 (P20329) và v2 (P20327) đều chuyển khớp giống hệt nhau L1447 (f31) → L1459 (f33) → L1447 (f34–35), đồng thời L1447 tự đổi class 2→1 ở f35 → LBL do hộp nhãn trùng lặp ID tại f33"
+  },
+  {
+    "ep": "05-id-L1370-27",
+    "root_cause": "MDL",
+    "evidence": "573 điểm LiDAR trong hộp ở f27 (314 điểm ở f26, 77 điểm ở f28, d=28.91 m, class 2, score=0.99, IoU=0.893); dù near_gap=true do gap ở f26, bước f26→f27 có dt=1000 ms bình thường và v1 giữ nguyên ID ổn định suốt cả 3 frame (P20283 trên L1370, P20266 trên L1368, 0 IDSW); riêng tracker v2 hoán đổi ID song phương giữa 2 xe tải gần nhau (~3.5 m) tại f27: P20280 rời L1370→L1368 và P20265 nhảy L1368→L1370 → MDL do tracker v2"
+  },
+  {
+    "ep": "05-id-L1471-39",
+    "root_cause": "LBL",
+    "evidence": "trung vị 446 điểm LiDAR ở f39–40 (387 và 505 điểm, d=23.1–25.4 m, IoU=0.71–0.94, không gần khoảng đứt); track nhãn L1471 bị ghép nhầm 2 xe khác nhau và trùng lặp hộp nhãn: ở f36–38 L1471 là xe con thấp (x≈-5.4 m, h=1.39–1.42 m, sang f39–40 đổi tên thành L1489), đến f39 L1471 nhảy làn +2.63 m và lùi y -8.42 m (step=18.47 m, chiều cao nhảy +0.91 m lên 2.33 m) sang xe van L1472 ở làn cạnh, đồng thời chồng khít với hộp nhãn trùng lặp L1490 ở f39–40 (tâm cách 0.092 m và 0.030 m, BEV IoU=0.9429 và 0.9696); cả v1 (P20360→P20371→P20360) và v2 (P20358→P20369→P20358) đổi ID y hệt nhau → LBL do lỗi ghép sai track và nhãn trùng lặp"
+  },
+  {
+    "ep": "05-miss-L1516-45",
+    "root_cause": "SNS",
+    "evidence": "0 điểm LiDAR suốt cả 3 frame f45–47 (d=28.4–51.4 m, class 1, không gần khoảng đứt, xe đỗ tốc độ 0.06–0.22 m/s); trước đó ở f41–44 xe có 46→83→150→183 điểm LiDAR và cả v1 lẫn v2 đều bắt tốt (IoU=0.59–0.88), nhưng khi xe đi vào cung góc sau-trái 90°–180° (azimuth 166°→138°→123°) toàn bộ cung góc này mất điểm LiDAR (cung 90°–150° có 0 điểm BEV, 15/15 hộp nhãn trong cung 90°–180° ở f45–46 và 7/8 hộp ở f47 cùng về 0 điểm); cả v1 và v2 đều miss 3/3 frame → SNS do mất điểm cảm biến theo cung góc"
+  },
+  {
+    "ep": "05-miss-L1500-41",
+    "root_cause": "MDL",
+    "evidence": "trung vị 104 điểm LiDAR trên 3 frame lỗi f41, f42, f44 (125 điểm ở f41 d=45.9 m, 141 điểm ở f42 d=41.0 m, 0 điểm ở f44 d=51.9 m; class 1, tốc độ 8.18 m/s, không gần khoảng đứt cách gap f36 5 frame); nhãn ổn định (4.11–4.70×1.75–1.94 m, yaw khớp hướng vận tốc trong 1.2°–2.8°, không bị che khuất lớn); cả v1 và v2 đều bắt được ở f40 (chỉ 59 điểm, IoU=0.80) và bật lại ở f43 (83 điểm, IoU=0.71) nhưng bỏ sót nhấp nháy ở 2/3 frame cốt lõi f41–42 dù có tới 125–141 điểm LiDAR (riêng frame cuối f44 về 0 điểm khi vào cung góc mù az=171.6° có yếu tố phụ SNS) → MDL do mô hình bỏ sót nhấp nháy"
+  }
+]
