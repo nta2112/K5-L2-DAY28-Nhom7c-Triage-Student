@@ -18,22 +18,22 @@ AN (03) → DUY_ANH (05) → PHONG (01) → VIET_ANH (02+04) → AN (03)
 
 ## AN — sequence_03 (14)
 
-| # | Episode | Loại | Ghi chú |
-| --- | --- | --- | --- |
-| 1 | 03-id-L1353-47 | id | |
-| 2 | 03-size-L1363-50 | size | |
-| 3 | 03-id-L1261-49 | id | |
-| 4 | 03-id-L1111-5 | id | |
-| 5 | 03-id-P20227-47 | id | |
-| 6 | 03-fp-P20131-27 | fp | |
-| 7 | 03-miss-L1297-23 | miss | |
-| 8 | 03-fp-P20125-22 | fp | |
-| 9 | 03-fp-P20160-22 | fp | 3 fp — kiểm có cùng khu vực/vật không (fp cụm → LBL nhãn thiếu) |
-| 10 | 03-miss-L1166-18 | miss | |
-| 11 | 03-miss-L1329-38 | miss | |
-| 12 | 03-miss-L1259-48 | miss | |
-| 13 | 03-miss-L1194-18 | miss | |
-| 14 | 03-miss-L1250-21 | miss | |
+| # | Episode | Loại | Mã | Bằng chứng |
+| --- | --- | --- | --- | --- |
+| 1 | 03-id-L1353-47 | id | **MDL** | vật tĩnh 7 frame (d=35,6–35,8 m, yaw 159–164°, trung vị 20–23 điểm) mà v2 hoán đổi ID giữa 2 vật đỗ cạnh nhau: P20230 rời L1353→L1346, P20227 nhảy L1346→L1353 đúng f47; v1 giữ nguyên P20233/P20234 suốt track → MDL |
+| 2 | 03-size-L1363-50 | size | **MDL** | nhãn ổn định l=11,7–12,7 m suốt track (không nhảy); v2 đo l=7,65 m (sai 1,62×) ở 9/10 frame (f50–58, IoU ~0,56) trong khi v1 đo đúng 12,0–12,7 m cùng các frame → MDL vì lỗi kích thước hệ thống của riêng v2 |
+| 3 | 03-id-L1261-49 | id | **SNS** | hộp nhãn 0 điểm LiDAR ở f44–50 (chỉ có 701 điểm từ f51 khi vật đến gần); pred chỉ khớp nhát f49 giữa chuỗi miss f44–48; v1 hành xử y hệt (P20241 f49 giữa chuỗi miss) → SNS vì không thấy được vật |
+| 4 | 03-id-L1111-5 | id | **PRC** | v2 đổi P20009→P20034 đúng f5, v1 đổi **y hệt** P20009→P20034 cùng f5; f5 là khoảng đứt dữ liệu, điểm LiDAL rơi 28→12 đúng frame đó; lỗi xuất hiện ở cả 2 bản → PRC vì xử lý khoảng đứt, không phải lỗi riêng v2 |
+| 5 | 03-id-P20227-47 | id | **MDL** | P20227 khớp L1346 f43–46 rồi nhảy sang L1353 f47–50 (2 vật tĩnh đỗ cách nhau 7 m); cùng sự kiện hoán đổi ID với `03-id-L1353-47`; v1 không hoán đổi → MDL |
+| 6 | 03-fp-P20131-27 | fp | **SNS** | L1262 có nhãn f27–29 (không thiếu nhãn, nhãn không trôi: yaw 266–271°, l ổn); điểm LiDAR trong hộp rơi còn 15–20 điểm đúng f27–29 (từ 102 ở f31); cả v1 (P20134) và v2 (P20131) cùng mất khớp f27–29 → SNS vì LiDAR thưa tạm thời |
+| 7 | 03-miss-L1297-23 | miss | **SNS** | 0 điểm LiDAR ở f23–25 khi vật ở xa 48–73 m, điểm về dần (72→1612→4717) khi tiến gần; nhãn ổn định l=10,1–12,8 m; v1 cũng miss 8/8 frame → SNS vì dữ liệu thưa theo khoảng cách |
+| 8 | 03-fp-P20125-22 | fp | **PRC** | sát khoảng đứt f21; số dòng nhãn rơi 53→35 đúng sau gap (nhiều track nhãn biến mất); cụm fp xuất hiện ở cả v1 lẫn v2 cùng khu vực → PRC vì xử lý khoảng đứt làm mất nhãn |
+| 9 | 03-fp-P20160-22 | fp | **PRC** | cùng cụm fp sau khoảng đứt f21 với #8 (P20160 f21–24, v1 cũng có P20163 c4 cùng khu vực f22–24) → PRC |
+| 10 | 03-miss-L1166-18 | miss | **MDL** | điểm LiDAR tăng đều 12→111 khi tiến gần (d 52→15 m), nhãn ổn định; v1 bắt được cả 3 frame (miss 0/3), riêng v2 bỏ sót f18–20 → MDL vì bỏ sót class 5 dù đủ điểm |
+| 11 | 03-miss-L1329-38 | miss | **SNS** | 0 điểm LiDAR suốt 12 frame (f38–50) dù d=22 m; cả cụm phía trước (L1262, L1334–1337) cùng 0 điểm ở f40 — mất điểm theo cả cung; v1 cũng miss → SNS |
+| 12 | 03-miss-L1259-48 | miss | **SNS** | 2587 điểm ở f46 rồi 0 điểm f48–50 (mất đột ngột khi ra xa 14→24 m); v1 cũng miss 3/3 → SNS |
+| 13 | 03-miss-L1194-18 | miss | **MDL** | 59/17/92 điểm ở 3 frame, d=17–22 m, nhãn ổn định; v1 bắt được cả 3 frame (miss 0/3), riêng v2 bỏ sót → MDL |
+| 14 | 03-miss-L1250-21 | miss | **PRC** | sau khoảng đứt f21, cả cụm track (L1248, L1250, L1253, L1258, L1287…) cùng "teleport" +21 m/frame (14,5→35,3→46,0→56,8 m — phi vật lý) và 0 điểm; lệch frame giữa nhãn và dữ liệu quanh gap; v1 cũng miss 3/4 → PRC, không phải SNS từng hộp riêng lẻ |
 
 ## DUY_ANH — sequence_05 (10, toàn bộ class 5)
 
