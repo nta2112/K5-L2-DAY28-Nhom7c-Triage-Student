@@ -8,7 +8,7 @@
 | Nguyễn Trường An (An) | | P1 Trưởng đánh giá | Dẫn T2–T3: chạy `evalkit`, giữ `ket-qua/metrics_repro.md` và `ket-qua/slices.md`; script `tools/run_t2_t3.py` |
 | Trương Duy Anh | 2A202603027  | P2 Trưởng phân loại | Dẫn T4: giữ `ket-qua/triage.json` và `ket-qua/sample40.json`; mỗi nguyên nhân gốc có bằng chứng bằng số |
 | Đinh Trường Phong (Phong) | 2A202603126 | P3 Trưởng sửa nhãn (kiêm Điều phối) | Dẫn T5: giữ `ket-qua/fixes.csv` (≤ 30 thao tác, nộp một lần); kiêm P5 giữ giờ, mốc nộp, tag, quy tắc dữ liệu |
-| Việt Anh | | P4 Trưởng báo cáo | Dẫn T6: giữ `report/team/group_report.md`, `ket-qua/decision.md`, `ket-qua/present.pdf` |
+| Nguyễn Hoàng Việt Anh | 2A202603109 | P4 Trưởng báo cáo | Dẫn T6: giữ `report/team/group_report.md`, `ket-qua/decision.md`, `ket-qua/present.pdf` |
 
 T4 chia 40 episode cho cả 4 người, mỗi người phản biện chéo ít nhất 5 episode của người khác.
 

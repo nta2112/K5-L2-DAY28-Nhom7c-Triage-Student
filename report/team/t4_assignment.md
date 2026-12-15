@@ -37,7 +37,7 @@ AN (03) → DUY_ANH (05) → PHONG (01) → VIET_ANH (02+04) → AN (03)
 
 ## DUY_ANH — sequence_05 (10)
 
-> Lưu ý: Kiểm tra thực tế cho thấy 10 episode mẫu của `sequence_05` không phải toàn bộ class 5 mà gồm class 1 (4), class 2 (2), class 3 (2) và class 4 (2). Tệp riêng đã xuất theo định dạng mảng tại `ket-qua/triage_duyanh_seq05.json` và bản hợp nhất P2 hiện có **31/40** episode (An `seq03` + Phong `seq01` + Duy Anh `seq05`, đã chốt đồng thuận phản biện chéo chuyển `03-miss-L1297-23` và `03-fp-P20131-27` sang `PRC` sau khi P2 kiểm chứng `match(f)=0–2` vs `match(f+1)=5–30`, 100% nhãn `f24–30` khớp `f+1`) tại `ket-qua/triage.json` (chờ Việt Anh nộp 9 episode `sequence_02 + sequence_04` để chốt 40/40).
+> Lưu ý: Kiểm tra thực tế cho thấy 10 episode mẫu của `sequence_05` không phải toàn bộ class 5 mà gồm class 1 (4), class 2 (2), class 3 (2) và class 4 (2). Tệp riêng đã xuất theo định dạng mảng tại `ket-qua/triage_duyanh_seq05.json` và bản hợp nhất P2 hiện có **31/40** episode (An `seq03` + Phong `seq01` + Duy Anh `seq05`, đã chốt đồng thuận phản biện chéo chuyển `03-miss-L1297-23` và `03-fp-P20131-27` sang `PRC` sau khi P2 kiểm chứng `match(f)=0–2` vs `match(f+1)=5–30`, 100% nhãn `f24–30` khớp `f+1`) tại `ket-qua/triage.json` → **đã chốt 40/40** sau khi Việt Anh nộp 9 episode `sequence_02 + sequence_04`.
 
 | # | Episode | Loại | Mã | Bằng chứng |
 | --- | --- | --- | --- | --- |
@@ -82,7 +82,7 @@ AN (03) → DUY_ANH (05) → PHONG (01) → VIET_ANH (02+04) → AN (03)
 
 ## Phản biện chéo của Phong (sequence_03 của An — 6 episode)
 
-> Đạt tối thiểu ≥ 5 episode phản biện chéo; Phong sẽ phản biện tiếp phần của Việt Anh (`sequence_02 + sequence_04`) ngay khi Việt Anh nộp bài.
+> Đạt tối thiểu ≥ 5 episode phản biện chéo; Phong sẽ phản biện tiếp phần của Việt Anh (`sequence_02 + sequence_04`) — bài đã nộp tại `ket-qua/triage_vietanh_seq02_04.json`.
 
 | # | Episode | An gán | Phong phản biện | Kết luận & bằng chứng số |
 | --- | --- | --- | --- | --- |
@@ -95,17 +95,34 @@ AN (03) → DUY_ANH (05) → PHONG (01) → VIET_ANH (02+04) → AN (03)
 
 ## VIET_ANH — sequence_02 + sequence_04 (9)
 
-| # | Episode | Loại | Ghi chú |
-| --- | --- | --- | --- |
-| 1 | 02-id-P20021-6 | id | |
-| 2 | 02-size-L1133-3 | size | |
-| 3 | 02-yaw-L1142-6 | yaw | |
-| 4 | 02-id-L1298-37 | id | |
-| 5 | 04-id-P20108-16 | id | |
-| 6 | 04-miss-L1130-1 | miss | frame 1 — đầu sequence, kiểm đầu vào |
-| 7 | 04-miss-L1337-29 | miss | |
-| 8 | 04-miss-L1370-42 | miss | |
-| 9 | 04-miss-L1288-21 | miss | |
+> Tệp riêng: `ket-qua/triage_vietanh_seq02_04.json` (định dạng mảng, `root_cause`). Đã hợp nhất vào `ket-qua/triage.json` theo đúng thứ tự `sample40.json` → **40/40 episode, 40/40 có số** (MDL 24 · SNS 7 · PRC 6 · LBL 3). Khoảng đứt kiểm từ `ego.json`: seq02 tại f28, f49, f52; seq04 tại f4, f7 — không episode nào của seq02/04 rơi vào lỗi dồn quanh khoảng đứt (chỉ `04-miss-L1130-1` có f3 kề gap f4 và v1 cũng trượt đúng f3 đó).
+
+| # | Episode | Loại | Mã | Bằng chứng |
+| --- | --- | --- | --- | --- |
+| 1 | 02-id-P20021-6 | id | **MDL** | 37 điểm LiDAR trong hộp ở f6 (d=35,25 m, IoU=0,68, score=0,74, class 4, không gần khoảng đứt — gap seq02 ở f28/f49/f52); 2 vật class 4 đi cạnh nhau L1120 và L1139 (cách ~4,6 m, 27–50 điểm ở f5–6) — tracker v2 hoán đổi ID song phương đúng f6: P20021 rời L1120 (f1–5) nhảy sang L1139 (f6–11), P20042 rời L1139 (f4–5) sang L1120 (f6–12); v1 giữ nguyên P20021 trên L1120 và P20042 trên L1139 suốt f1–12 với hộp dự đoán trùng khít v2 (cùng IoU 0,68–0,95) → MDL do bộ liên kết track của v2, không phải nhãn hay cảm biến |
+| 2 | 02-size-L1133-3 | size | **MDL** | trung vị 460,5 điểm LiDAR (80–4871 điểm) trên 10 frame f3–12 (d=14,1–69,4 m, class 3, score=0,88–0,99, không gần khoảng đứt); nhãn ổn định l=10,24–11,07 m (TB 10,75×2,86×3,25 m, lab_yaw_jump=3,6°); v1 khớp 10/10 frame với l=10,51–11,29 m (IoU=0,85–0,94, 0 lỗi size) còn riêng v2 thu ngắn hệ thống còn l=6,52–7,00 m (TB 6,72 m, ngắn 1,60×, IoU=0,55–0,62) ở cả 10/10 frame, kể cả f7–8 có 4765–4871 điểm ở 14 m → MDL do v2 ước lượng sai chiều dài xe lớn class 3 |
+| 3 | 02-yaw-L1142-6 | yaw | **MDL** | 37 điểm LiDAR trong hộp ở f6 (d=30,85 m, IoU=0,80, score=0,81, class 4, vật gần như đứng yên 0,28 m/s, không gần khoảng đứt); nhãn yaw ổn định 3,10–3,33 rad suốt 4 frame f4–7 (lab_yaw_jump=8,7°, kích thước 2,30×0,69–0,83 m); cùng hộp dự đoán (cùng vị trí, l=2,38, w=0,79), v1 lệch yaw chỉ −3° còn riêng v2 lật 177° → MDL do v2 lật hướng; giả thuyết còn lại LBL (vật tĩnh không có hướng vận tốc để kiểm) bị loại vì v1 đồng ý với nhãn |
+| 4 | 02-id-L1298-37 | id | **MDL** | 443 điểm LiDAR ở f37 (d=8,27 m, IoU=0,84, score=0,91, class 4, không gần khoảng đứt); trước đó v2 bỏ sót L1298 ở f35–36 dù có 112 và 224 điểm ở d=15–21 m (v1 khớp cả 2 frame, IoU=0,78), rồi cấp ID mới P20195 từ f37 (trước đó P20182 ở f32–34); v1 giữ một ID P20191 suốt f32–40 (0 IDSW) → MDL do v2 mất bám track trên vật gần, nhiều điểm |
+| 5 | 04-id-P20108-16 | id | **MDL** | 81 điểm LiDAR ở f16 (d=37,79 m, IoU=0,66, score=0,94, class 1, cách khoảng đứt f7 tới 9 frame); 2 xe con L1190 (92 điểm) và L1226 (66 điểm) cách nhau ~5,9 m ở f16 — tracker v2 hoán đổi ID song phương: P20108 rời L1226 (f14–15) sang L1190 (f16–22), P20072 rời L1190 (f9–15) sang L1226 (f16–20); v1 giữ nguyên P20082 trên L1190 và P20118 trên L1226 suốt f9–22 với cùng hộp dự đoán → MDL do bộ liên kết track của v2 |
+| 6 | 04-miss-L1130-1 | miss | **MDL** | trung vị 83 điểm LiDAR (136, 83, 19 điểm) trên 3 frame f1–3 (d=15,4–25,8 m, class 5 — hộp 0,8×0,8×1,7 m, nhãn ổn định lab_size_jump=0,24, lab_yaw_jump=7,0°); frame 1 đầu sequence không phải khoảng đứt (dt f0→f1=1000 ms, ego T có), gap gần nhất ở f4 chỉ kề f3; v1 khớp f1–2 (IoU=0,85, score=0,89–0,95) và chỉ trượt f3 (19 điểm, kề gap), còn riêng v2 bỏ sót cả 3/3 frame — khớp lát T3 class 5 (recall 84,5%→44,3%) → MDL vì v2 bỏ sót class 5 dù đủ điểm; f3 có thể thêm yếu tố PRC/SNS phụ |
+| 7 | 04-miss-L1337-29 | miss | **MDL** | trung vị 15 điểm LiDAR (15, 14, 29 điểm) trên 3 frame f29–31 (d=42,5–44,5 m, class 1, không gần khoảng đứt, nhãn ổn định 4,41–4,51×1,66–1,78 m); v1 khớp cả 3/3 frame (IoU=0,67–0,84, score=0,58–0,67) với cùng mật độ điểm như f26–28 (20–30 điểm) mà v2 vẫn khớp, còn riêng v2 bỏ sót f29–31 rồi cấp ID mới P20221 từ f32 (trước là P20206) → MDL do v2 bỏ sót/đứt track xe con ở tầm trung; giả thuyết SNS bị loại vì v1 bắt được với cùng số điểm |
+| 8 | 04-miss-L1370-42 | miss | **SNS** | trung vị 24 điểm LiDAR (17–31 điểm) ở 4 frame lỗi f42/45/47/49 (d=64,4–69,7 m, class 1, không gần khoảng đứt); kiểu nhấp nháy xen kẽ trên vật xa: cả v1 và v2 bỏ sót đúng y hệt 4 frame này (không có dự đoán nào trong bán kính 3 m, gần nhất 3,2–14,1 m) và khớp y hệt ở các frame xen kẽ f40/41/43/44/46/48/50 với score thấp 0,58–0,78 sát ngưỡng → lỗi không riêng v2, do dữ liệu thưa ở tầm ~68 m → SNS; giả thuyết còn lại MDL chung cho cả hai bản (lát class 1, 60–75 m, 10–35 điểm có recall 345/376 ở cả v1 lẫn v2) — phép đo phân biệt: đếm điểm LiDAR thô (không lấy mẫu) trong hộp ở frame trượt so với frame khớp |
+| 9 | 04-miss-L1288-21 | miss | **SNS** | 0 điểm LiDAR trong hộp ở cả 3/3 frame f21–23 (d=30,8–75,6 m, class 1, tốc độ 11,4 m/s, không gần khoảng đứt; bán kính 3 m quanh tâm hộp có 0 điểm BEV); L1288 nằm trọn trong cung phương vị 66°–81°, mà cung 10°–110° của seq04 có 0/3000 điểm BEV suốt f17–24 (cung đối diện −110°..−10° vẫn có 813–1055 điểm) rồi hồi lại 356–773 điểm từ f25; ở f21 cả 21/21 hộp nhãn trong cung này đều 0 điểm (kể cả L1226 chỉ cách 9,9 m); v1 và v2 cùng bỏ sót 3/3 → SNS do mất điểm cảm biến theo cung góc |
+
+## Phản biện chéo của Việt Anh (sequence_03 của An — 8 episode)
+
+> Theo vòng `VIET_ANH → AN`. Phong đã phản biện 6 episode seq03, Việt Anh phản biện **8 episode còn lại** để seq03 được phủ 14/14. Kiểm độc lập bằng evalkit + `bev_points.json`.
+
+| # | Episode | An gán (bản hợp nhất) | Việt Anh phản biện | Kết luận & bằng chứng kiểm chứng |
+| --- | --- | --- | --- | --- |
+| 1 | 03-id-L1353-47 | MDL | **Đồng ý (MDL)** | 2 xe con đỗ tĩnh L1353 (17–24 điểm, d=35,6 m) và L1346 (32–41 điểm, d=32,1 m), tâm cách ~6,7 m; v2 hoán đổi P20230↔P20227 đúng f47 rồi giữ nguyên đến f52, v1 giữ P20233 trên L1353 và P20230 trên L1346 suốt f43–52 với IoU trùng khít v2 (0,64–0,93); seq03 gap chỉ ở f5, f21. |
+| 2 | 03-id-P20227-47 | MDL | **Đồng ý (MDL)** | Cùng sự kiện hoán đổi với #1: P20227 khớp L1346 f43–46 (IoU 0,82–0,93) rồi sang L1353 f47–52 (IoU 0,64–0,89); v1 không đổi. |
+| 3 | 03-miss-L1194-18 | MDL | **Đồng ý (MDL)** | Class 5 có 59/17/92 điểm ở f18–20 (d=17,2–21,7 m); v1 khớp 3/3 frame (P20099, IoU 0,74–0,92), riêng v2 trượt 3/3. Dù f20 kề gap f21, v1 vẫn khớp nên không phải PRC. |
+| 4 | 03-miss-L1259-48 | SNS | **Đồng ý (SNS)** — bổ sung bằng chứng cung góc | L1259 có 206→740→2587→1010 điểm ở f44–47 rồi 0 điểm ở f48–50 (d=13,9–24,2 m), hồi lại 148 điểm ở f51; cung phương vị −115°..−65° chứa hộp có **0 điểm BEV suốt f38–50** (161–182 điểm ở f36–37, 309 điểm ở f51), cung đối diện vẫn 280–379 điểm → mất điểm theo cung; v1 và v2 cùng trượt 3/3. |
+| 5 | 03-miss-L1329-38 | SNS | **Đồng ý (SNS)** | Cùng cung mất điểm với #4: L1329 có 25–33 điểm ở f36–37 rồi 0 điểm suốt f38–50 dù chỉ cách 22–49 m, hồi lại 78 điểm ở f51 và cả v1, v2 khớp lại (IoU 0,91); hai bản trượt giống hệt nhau. |
+| 6 | 03-fp-P20125-22 | PRC | **Đồng ý (PRC)** | Kiểm chiều lệch: ở f22–30 nhãn frame f khớp dự đoán frame f+1 ở 100% hộp (f22: 30/35, f24: 16/16, f30: 11/11) còn khớp cùng frame chỉ 0–2; P20125 (279–526 điểm, score 0,96–0,99) ở f23–26 khớp L1266 của frame f−1 với IoU 0,80–0,94 → fp do nhãn trễ 1 frame, không phải nhãn thiếu. |
+| 7 | 03-fp-P20160-22 | PRC | **Đồng ý (PRC)** | P20160 (class 4, 21–69 điểm) ở f23–24 khớp L1277 của frame f−1 với IoU 0,70–0,71, cùng đoạn lệch +1 frame f22–30; v1 có cùng hành vi (lab(f)~pred(f+1) 31/35 ở f22). |
+| 8 | 03-miss-L1250-21 | PRC | **Đồng ý (PRC)**, ghi thêm thành phần MDL ở f21 | Ở f22–24 hộp nhãn L1250 khớp dự đoán frame f+1 với IoU 0,72/0,79/0,43 (cùng frame IoU=0) ở cả v1 và v2 → PRC chiếm 3/4 frame. Riêng f21 (trước đoạn lệch, 92 điểm, d=18,9 m, class 5) v1 khớp IoU 0,80 còn v2 trượt → thành phần MDL class 5; giữ PRC vì là nguyên nhân của đa số frame. Bằng chứng gốc của An ("teleport +21 m/frame") thực chất là nhãn trễ 1 frame. |
 
 ## Phân bổ loại lỗi trong mẫu
 
