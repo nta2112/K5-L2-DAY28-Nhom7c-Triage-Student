@@ -1,0 +1,63 @@
+{
+  "group_code": "NHOM7C",
+  "owner": "An",
+  "sequence": "sequence_03",
+  "episodes": {
+    "03-id-L1353-47": {
+      "cause": "MDL",
+      "evidence": "trung vị 20 điểm LiDAR trong hộp ở 1 frame (47), cách ego 35.62 m, không sát khoảng đứt, IoU 0.89, nhãn ổn định (lab_size_jump=0.1, lab_yaw_jump=5.1), v1 không lỗi → MDL vì v2 tracker đổi ID (20227→20230)"
+    },
+    "03-size-L1363-50": {
+      "cause": "MDL",
+      "evidence": "Nhãn ổn định 11,7–12,7 m; v2 mới đo sai 7,65 m suốt 9 frame; v1 đo đúng"
+    },
+    "03-id-L1261-49": {
+      "cause": "SNS",
+      "evidence": "trung vị 0 điểm LiDAR trong hộp ở 1 frame (49), cách ego 14.82 m, không sát khoảng đứt, v1 cũng đổi ID ở frame 49 → SNS vì thiếu điểm LiDAR trong hộp"
+    },
+    "03-id-L1111-5": {
+      "cause": "PRC",
+      "evidence": "v1 đổi ID y hệt v2 (P20009→P20034 đúng f5 = frame gap)"
+    },
+    "03-id-P20227-47": {
+      "cause": "MDL",
+      "evidence": "trung vị 20 điểm LiDAR trong hộp ở 1 frame (47), cách ego 35.57 m, không sát khoảng đứt, IoU 0.89, cùng sự kiện với 03-id-L1353-47 → MDL vì v2 tracker gộp/đổi ID giữa L1346 và L1353"
+    },
+    "03-fp-P20131-27": {
+      "cause": "SNS",
+      "evidence": "Nhãn có đủ; điểm rơi còn 15–20 đúng f27–29; v1 cũng fp cùng vùng"
+    },
+    "03-miss-L1297-23": {
+      "cause": "SNS",
+      "evidence": "Nhãn ổn; 0 điểm khi xa 48–73 m; v1 miss 8/8"
+    },
+    "03-fp-P20125-22": {
+      "cause": "PRC",
+      "evidence": "trung vị 279 điểm LiDAR trong hộp ở 5 frame (22–26), cách ego 17.08 m, sát khoảng đứt (co_eps=97), score 0.827 → PRC vì lỗi dồn quanh khoảng đứt dữ liệu"
+    },
+    "03-fp-P20160-22": {
+      "cause": "PRC",
+      "evidence": "trung vị 62 điểm LiDAR trong hộp ở 3 frame (22–24), cách ego 30.58 m, sát khoảng đứt (co_eps=87), score 0.851 → PRC vì lỗi dồn quanh khoảng đứt dữ liệu"
+    },
+    "03-miss-L1166-18": {
+      "cause": "MDL",
+      "evidence": "trung vị 76 điểm LiDAR trong hộp ở 3 frame (18–20), cách ego 20.01 m, sát khoảng đứt (co_eps=23), class 5, v1 không bỏ sót → MDL vì v2 bỏ sót class 5 dù đủ điểm LiDAR"
+    },
+    "03-miss-L1329-38": {
+      "cause": "SNS",
+      "evidence": "trung vị 0 điểm LiDAR trong hộp ở 12 frame (38–50), cách ego 22.28 m, không sát khoảng đứt, v1 cũng bỏ sót → SNS vì hộp không có điểm LiDAR"
+    },
+    "03-miss-L1259-48": {
+      "cause": "SNS",
+      "evidence": "trung vị 0 điểm LiDAR trong hộp ở 3 frame (48–50), cách ego 19.67 m, không sát khoảng đứt, v1 cũng bỏ sót → SNS vì hộp không có điểm LiDAR"
+    },
+    "03-miss-L1194-18": {
+      "cause": "MDL",
+      "evidence": "trung vị 59 điểm LiDAR trong hộp ở 3 frame (18–20), cách ego 17.33 m, sát khoảng đứt (co_eps=23), class 5, v1 không bỏ sót → MDL vì v2 bỏ sót class 5 dù đủ điểm LiDAR"
+    },
+    "03-miss-L1250-21": {
+      "cause": "PRC",
+      "evidence": "Cả cụm track sau gap f21 teleport +21 m/frame — lệch frame, không phải thưa điểm"
+    }
+  }
+}
